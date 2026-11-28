@@ -1,0 +1,65 @@
+# ═══════════════════════════════════════════════════════════════════════════
+#  SwasthyaSetu AI – Docker Compose
+#  Run with: docker compose up --build
+# ═══════════════════════════════════════════════════════════════════════════
+
+services:
+
+  # ── Backend (FastAPI + Uvicorn) ─────────────────────────────────────────
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: ssai-backend
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - AI_PROVIDER=${AI_PROVIDER:-sarvam}
+      - SARVAM_API_KEY=${SARVAM_API_KEY:-}
+      - APP_ENV=${APP_ENV:-development}
+      - DATA_DIR=/app/data
+      - ALLOWED_ORIGINS=${ALLOWED_ORIGINS:-*}
+    volumes:
+      - backend_data:/app/data
+    networks:
+      - ssai-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/health"]
+      interval: 20s
+      timeout: 10s
+      retries: 5
+      start_period: 15s
+
+  # ── Frontend (React + Vite) ─────────────────────────────────────────────
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: ssai-frontend
+    restart: unless-stopped
+    ports:
+      - "5173:5173"
+    environment:
+      # Keep VITE_API_URL empty so browser requests to /api/* use Vite's proxy
+      - VITE_API_URL=
+      - VITE_PROXY_TARGET=http://backend:8000
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - ssai-network
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:5173/"]
+      interval: 20s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+
+volumes:
+  backend_data:
+    driver: local
+
+networks:
+  ssai-network:
+    driver: bridge

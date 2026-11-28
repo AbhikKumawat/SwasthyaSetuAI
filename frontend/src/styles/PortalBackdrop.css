@@ -1,0 +1,100 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   Portal-Specific Ambient Clinical Backdrops
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.portal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.backdrop-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(72px);
+}
+
+/* Patient Warm Care Glows */
+.glow-patient-a {
+  width: 520px;
+  height: 520px;
+  top: -120px;
+  right: -90px;
+  background: radial-gradient(circle, rgba(13, 110, 93, 0.14) 0%, transparent 70%);
+}
+.glow-patient-b {
+  width: 460px;
+  height: 460px;
+  bottom: -140px;
+  left: -100px;
+  background: radial-gradient(circle, rgba(19, 138, 116, 0.12) 0%, transparent 70%);
+}
+
+/* Doctor Clinical Indigo Glows */
+.glow-doctor-a {
+  width: 540px;
+  height: 540px;
+  top: -130px;
+  right: -100px;
+  background: radial-gradient(circle, rgba(30, 78, 121, 0.13) 0%, transparent 70%);
+}
+.glow-doctor-b {
+  width: 480px;
+  height: 480px;
+  bottom: -140px;
+  left: -90px;
+  background: radial-gradient(circle, rgba(13, 110, 93, 0.10) 0%, transparent 70%);
+}
+
+/* Subtle Architectural Dot / Grid Overlay */
+.backdrop-grid {
+  position: absolute;
+  inset: 0;
+}
+.patient-grid {
+  background-image: radial-gradient(rgba(13, 110, 93, 0.08) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, rgba(0, 0, 0, 0.65), transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, rgba(0, 0, 0, 0.65), transparent 100%);
+}
+.doctor-grid {
+  background-image:
+    linear-gradient(to right, rgba(30, 78, 121, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(30, 78, 121, 0.04) 1px, transparent 1px);
+  background-size: 36px 36px;
+  mask-image: radial-gradient(ellipse 90% 80% at 50% 30%, rgba(0, 0, 0, 0.7), transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 30%, rgba(0, 0, 0, 0.7), transparent 100%);
+}
+
+.backdrop-svg {
+  position: absolute;
+  user-select: none;
+}
+
+.backdrop-top-right {
+  top: 72px;
+  right: -20px;
+  width: clamp(300px, 38vw, 520px);
+  height: auto;
+}
+
+.backdrop-bottom-left {
+  bottom: -10px;
+  left: -20px;
+  width: clamp(260px, 34vw, 440px);
+  height: auto;
+}
+
+@media (max-width: 720px) {
+  .backdrop-top-right {
+    opacity: 0.55;
+    width: 280px;
+    right: -40px;
+  }
+  .backdrop-bottom-left {
+    opacity: 0.45;
+    width: 240px;
+  }
+}
