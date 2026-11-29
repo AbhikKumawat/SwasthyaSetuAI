@@ -23,8 +23,11 @@ origins = [o.strip() for o in settings.allowed_origins.split(",") if o.strip()] 
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=origins,
-    allow_credentials=True,
+    allow_origins=[
+        "https://swasthya-setu-ai-fawn.vercel.app",
+        "http://localhost:5173",
+    ],
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )
